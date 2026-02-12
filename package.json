@@ -1,0 +1,45 @@
+{
+  "name": "cocos-challenge-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cocos Capital Challenge Backend API",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "typeorm": "tsx ./node_modules/typeorm/cli.js -d src/data-source.ts",
+    "migration:generate": "tsx ./node_modules/typeorm/cli.js migration:create",
+    "migration:run": "tsx ./node_modules/typeorm/cli.js -d src/data-source.ts migration:run",
+    "migration:revert": "tsx ./node_modules/typeorm/cli.js -d src/data-source.ts migration:revert",
+    "migration:show": "tsx ./node_modules/typeorm/cli.js -d src/data-source.ts migration:show",
+    "test": "jest",
+    "test:watch": "jest --watchAll",
+    "docker:up": "docker-compose up",
+    "docker:up:build": "docker-compose up --build",
+    "docker:test": "docker-compose run --rm -e NODE_ENV=test api pnpm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@t3-oss/env-core": "^0.13.8",
+    "express": "^4.21.0",
+    "pg": "^8.13.0",
+    "reflect-metadata": "^0.2.2",
+    "tsx": "^4.19.2",
+    "typeorm": "^0.3.20",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.9.0",
+    "@types/supertest": "^6.0.2",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.6.3"
+  }
+}

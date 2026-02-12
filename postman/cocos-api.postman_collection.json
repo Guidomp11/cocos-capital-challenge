@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Cocos API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "userid", "value": "" },
+    { "key": "instrumentid", "value": "" },
+    { "key": "cashInstrumentId", "value": "" },
+    { "key": "orderId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Portfolio",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/users/{{userid}}/portfolio",
+        "description": "Obtener valor total, pesos disponibles y posiciones del usuario."
+      }
+    },
+    {
+      "name": "Buscar activos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/instruments/search?q=GGAL",
+          "host": ["{{baseUrl}}"],
+          "path": ["instruments", "search"],
+          "query": [{ "key": "q", "value": "GGAL", "description": "Ticker o nombre" }]
+        },
+        "description": "Buscar instrumentos por ticker o nombre."
+      }
+    },
+    {
+      "name": "Enviar orden MARKET (cantidad)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userid\": \"{{userid}}\",\n  \"instrumentid\": \"{{instrumentid}}\",\n  \"side\": \"BUY\",\n  \"type\": \"MARKET\",\n  \"quantity\": 10\n}"
+        },
+        "url": "{{baseUrl}}/orders",
+        "description": "Orden MARKET con cantidad de acciones. Se ejecuta al precio close."
+      }
+    },
+    {
+      "name": "Enviar orden MARKET (monto)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userid\": \"{{userid}}\",\n  \"instrumentid\": \"{{instrumentid}}\",\n  \"side\": \"BUY\",\n  \"type\": \"MARKET\",\n  \"amount\": 50000\n}"
+        },
+        "url": "{{baseUrl}}/orders",
+        "description": "Orden MARKET con monto en pesos. Cantidad = floor(amount/precio)."
+      }
+    },
+    {
+      "name": "Enviar orden LIMIT",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userid\": \"{{userid}}\",\n  \"instrumentid\": \"{{instrumentid}}\",\n  \"side\": \"BUY\",\n  \"type\": \"LIMIT\",\n  \"quantity\": 5,\n  \"price\": 1200\n}"
+        },
+        "url": "{{baseUrl}}/orders",
+        "description": "Orden LIMIT con precio. Queda en estado NEW."
+      }
+    },
+    {
+      "name": "Transferencia CASH_IN (ingreso)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userid\": \"{{userid}}\",\n  \"instrumentid\": \"{{cashInstrumentId}}\",\n  \"side\": \"CASH_IN\",\n  \"type\": \"MARKET\",\n  \"amount\": 100000\n}"
+        },
+        "url": "{{baseUrl}}/orders",
+        "description": "Ingreso de dinero a la cuenta. instrumentid debe ser el UUID del instrumento MONEDA (cash). amount = monto en pesos. Se ejecuta con status FILLED."
+      }
+    },
+    {
+      "name": "Transferencia CASH_OUT (egreso)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userid\": \"{{userid}}\",\n  \"instrumentid\": \"{{cashInstrumentId}}\",\n  \"side\": \"CASH_OUT\",\n  \"type\": \"MARKET\",\n  \"amount\": 25000\n}"
+        },
+        "url": "{{baseUrl}}/orders",
+        "description": "Egreso de dinero. Si el monto supera el cash disponible, la orden se guarda con status REJECTED."
+      }
+    },
+    {
+      "name": "Cancelar orden",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userid\": \"{{userid}}\"\n}"
+        },
+        "url": "{{baseUrl}}/orders/{{orderId}}/cancel",
+        "description": "Solo órdenes en estado NEW. userid se envía en el body."
+      }
+    }
+  ]
+}

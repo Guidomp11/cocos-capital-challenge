@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2021","module":"nodenext","moduleResolution":"node16","outDir":"dist","rootDir":"src","strict":true,"esModuleInterop":true,"forceConsistentCasingInFileNames":true,"skipLibCheck":true,"experimentalDecorators":true,"emitDecoratorMetadata":false},"include":["src/**/*"],"exclude":["src/**/*.test.ts","src/**/*.oldtest.ts"]}
